@@ -474,12 +474,11 @@
             </section>
 
             <section class="bg-[#1A1A1A] border border-(--cor-borda) border-t-(--cor-destaque) border-t-5">
-                <form class="p-10">
-
-                    <h1 class="text-white text-title text-center text-2xl border border-b-(--cor-borda) border-l-transparent border-r-transparent border-t-transparent pb-3.75 xl:text-3xl">Detalhes do Agendamento</h1>
-
-                    <label for="serviço" class="text-(--texto-secundario) text-sm mt-6.25 font-light mb-2.5 flex items-center gap-1.25 uppercase">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                <form id="form-agendamento" class="p-10" novalidate>
+                    <h2 class="text-white text-title text-center text-2xl border border-b-(--cor-borda) border-l-transparent border-r-transparent border-t-transparent pb-3.75 xl:text-3xl">Detalhes do Agendamento</h2>
+                
+                    <label for="service" class="text-(--texto-secundario) text-sm mt-6.25 font-light mb-2.5 flex items-center gap-1.25 uppercase">
+                        <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
                         fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="w-4.25">
                         <circle cx="6" cy="6" r="3"/>
                         <circle cx="6" cy="18" r="3"/>
@@ -489,36 +488,41 @@
                         </svg>
                         Serviço Desejado
                     </label>
-
-                    <select class="border border-(--cor-borda) bg-black text-white p-3 w-full font-light appearance-none" required id="serviço" name="serviço">
+                
+                    <select class="border border-(--cor-borda) aria-invalid:border-red-400 bg-black text-white p-3 w-full font-light" required id="service" name="service" aria-describedby="erro-service">
                         <option value="" disabled selected>Selecione um serviço...</option>
-                        <option value="corte">Corte Clássico - R$ 80</option>
-                        <option value="barba">Barba Completa - R$ 60</option>
-                        <option value="barba + corte">Barba + Corte - R$ 120</option>
-                        <option value="tratamento">Tratamento Capilar - R$ 120</option>
-                        <option value="Coloração">Coloração - R$ 150</option>
+                        <option value="corte">Corte Clássico - 1000 Kz</option>
+                        <option value="barba">Barba Completa - 2000 Kz</option>
+                        <option value="corteBarba">Corte + Barba - 3000 Kz</option>
+                        <option value="tratamento">Tratamento Capilar - 5000 Kz</option>
+                        <option value="coloracao">Coloração - 2000 Kz</option>
+                        <option value="hidratacao">Hidratação - 6000 Kz</option>
                     </select>
-
-                    <label for="profissional" class="text-(--texto-secundario) text-sm mt-6.25 font-light mb-2.5 flex items-center gap-1.25 uppercase">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                    <p id="erro-service" class="text-red-400 text-sm mt-1.5 empty:hidden" aria-live="polite"></p>
+                
+                    <!-- Profissional -->
+                    <label for="professional" class="text-(--texto-secundario) text-sm mt-6.25 font-light mb-2.5 flex items-center gap-1.25 uppercase">
+                        <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
                         fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="w-4.25">
                         <circle cx="12" cy="8" r="4"/>
                         <path d="M20 21a8 8 0 1 0-16 0"/>
                         </svg>
                         Profissional
                     </label>
-
-                    <select class="border border-(--cor-borda) bg-black text-white p-3 w-full font-light appearance-none" required id="profissional" name="profissional">
+                
+                    <select class="border border-(--cor-borda) aria-invalid:border-red-400 bg-black text-white p-3 w-full font-light" required id="professional" name="professional" aria-describedby="erro-professional">
                         <option value="" disabled selected>Selecione um Profissional...</option>
-                        <option value="Alessandro">Alessandro Martins (Mestre)</option>
-                        <option value="Rafael">Rafael Costa (Especialista Barba)</option>
-                        <option value="Matheus">Matheus Silva (Colorista)</option>
+                        <option value="alessandro">Alessandro Martins (Mestre)</option>
+                        <option value="rafael">Rafael Costa (Especialista Barba)</option>
+                        <option value="matheus">Matheus Silva (Colorista)</option>
                     </select>
-
+                    <p id="erro-professional" class="text-red-400 text-sm mt-1.5 empty:hidden" aria-live="polite"></p>
+                
                     <div class="grid xl:grid-cols-2 gap-2.5">
+                        <!-- Data -->
                         <div>
-                            <label for="data" class="text-(--texto-secundario) text-sm mt-6.25 font-light mb-2.5 flex items-center gap-1.25 uppercase">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                            <label for="date" class="text-(--texto-secundario) text-sm mt-6.25 font-light mb-2.5 flex items-center gap-1.25 uppercase">
+                                <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
                                 fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="w-4.25">
                                 <rect x="3" y="4" width="18" height="18" rx="2"/>
                                 <line x1="16" y1="2" x2="16" y2="6"/>
@@ -527,19 +531,22 @@
                                 </svg>
                                 DATA
                             </label>
-                            <input type="date" name="data" id="data" class="border border-(--cor-borda) bg-black text-white p-3 w-full font-light appearance-none" required>
+                            <!-- o atributo min é definido pelo script (hoje, hora de Luanda) -->
+                            <input type="date" name="date" id="date" style="color-scheme: dark;" class="border border-(--cor-borda) aria-invalid:border-red-400 bg-black text-white p-3 w-full font-light" required aria-describedby="erro-date">
+                            <p id="erro-date" class="text-red-400 text-sm mt-1.5 empty:hidden" aria-live="polite"></p>
                         </div>
-
+                
+                        <!-- Horário -->
                         <div>
-                            <label for="horario" class="text-(--texto-secundario) text-sm mt-6.25 font-light mb-2.5 flex items-center gap-1.25 uppercase">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                            <label for="time" class="text-(--texto-secundario) text-sm mt-6.25 font-light mb-2.5 flex items-center gap-1.25 uppercase">
+                                <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
                                 fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="w-4.25">
                                 <circle cx="12" cy="12" r="10"/>
                                 <polyline points="12 6 12 12 16 14"/>
                                 </svg>
                                 Horário
                             </label>
-                            <select class="border border-(--cor-borda) bg-black text-white p-3 w-full font-light appearance-none" required id="horario" name="horario">
+                            <select class="border border-(--cor-borda) aria-invalid:border-red-400 bg-black text-white p-3 w-full font-light" required id="time" name="time" aria-describedby="erro-time">
                                 <option value="" disabled selected>Horário...</option>
                                 <option value="09:00">09:00</option>
                                 <option value="10:00">10:00</option>
@@ -552,19 +559,26 @@
                                 <option value="17:00">17:00</option>
                                 <option value="18:00">18:00</option>
                             </select>
+                            <p id="erro-time" class="text-red-400 text-sm mt-1.5 empty:hidden" aria-live="polite"></p>
                         </div>
+                
+                        <!-- Nome -->
                         <div>
-                            <label for="cliente" class="text-(--texto-secundario) text-sm mt-6.25 font-light mb-2.5 flex items-center gap-1.25 uppercase">Nome Completo</label>
-                            <input type="text" name="cliente" id="cliente" class="border border-(--cor-borda) bg-black text-white p-3 w-full font-light appearance-none" required placeholder="Ex. : Osvaldo Venâncio"
-                            pattern="[A-Za-zÀ-ÿ ]{2,}">
+                            <label for="fullName" class="text-(--texto-secundario) text-sm mt-6.25 font-light mb-2.5 flex items-center gap-1.25 uppercase">Nome Completo</label>
+                            <input type="text" name="fullName" id="fullName" autocomplete="name" class="border border-(--cor-borda) aria-invalid:border-red-400 bg-black text-white p-3 w-full font-light" required placeholder="Ex.: Osvaldo Venâncio" aria-describedby="erro-fullName">
+                            <p id="erro-fullName" class="text-red-400 text-sm mt-1.5 empty:hidden" aria-live="polite"></p>
                         </div>
+                
+                        <!-- Telefone -->
                         <div>
-                            <label for="telefone" class="text-(--texto-secundario) text-sm mt-6.25 font-light mb-2.5 flex items-center gap-1.25 uppercase">Telefone / WhatsApp</label>
-                            <input type="tel" name="telefone" id="telefone" class="border border-(--cor-borda) bg-black text-white p-3 w-full font-light appearance-none" required placeholder="Ex. : +244 000 000 000"
-                            pattern="(\+244[\s-]?)?9(1|2|3|4|5|7|9)[\s-]?[0-9]{3}[\s-]?[0-9]{3}">
+                            <label for="phone" class="text-(--texto-secundario) text-sm mt-6.25 font-light mb-2.5 flex items-center gap-1.25 uppercase">Telefone / WhatsApp</label>
+                            <input type="tel" name="phone" id="phone" autocomplete="tel" inputmode="tel" class="border border-(--cor-borda) aria-invalid:border-red-400 bg-black text-white p-3 w-full font-light" required placeholder="Ex.: +244 923 456 789" aria-describedby="erro-phone">
+                            <p id="erro-phone" class="text-red-400 text-sm mt-1.5 empty:hidden" aria-live="polite"></p>
                         </div>
                     </div>
-                    <button type="submit" class="w-full bg-(--cor-destaque) mt-7.5 py-2.5 font-semibold">Solicitar Agendamento</button>
+                
+                    <button type="submit" class="w-full bg-(--cor-destaque) mt-7.5 py-2.5 font-semibold disabled:opacity-60 disabled:cursor-not-allowed">Solicitar Agendamento</button>
+                    <p id="form-status" class="mt-4 text-sm text-center text-(--texto-secundario) empty:hidden" aria-live="polite"></p>
                 </form>
             </section>
 
@@ -678,5 +692,6 @@
         </section>
     </footer>
     <script src="src/script/main.js"></script>
+    <script type="module" src="./src/script/validator.js"></script>
 </body>
 </html>
