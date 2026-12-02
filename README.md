@@ -62,12 +62,6 @@ Este projeto foi desenvolvido com o objetivo de praticar:
 
 ---
 
-### 🚀 Status
-
-🚧 Em desenvolvimento
-
----
-
 ### 📌 Autor
 
 Desenvolvido por **Joel Ndala**
